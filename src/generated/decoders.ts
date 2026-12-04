@@ -1,5 +1,5 @@
-// Generated from spec/live/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
-// Generated from spec/next/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
+// Generated from spec/live/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
+// Generated from spec/next/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
 import {
   optional,
   readArray,
@@ -1703,6 +1703,25 @@ export function decodeDividendsCalendarEntry(
     type: optional(data.type, readString),
   };
 }
+export function decodeEarnings(value: unknown): models.Earnings {
+  const data = readObject(value);
+  return {
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    currency: optional(data.currency, readString),
+    employees: readString(data.employees),
+    index_base: optional(data.index_base, readString),
+    month_over_month: optional(data.month_over_month, readDecimal),
+    period_basis: readString(data.period_basis),
+    quarter_over_quarter: optional(data.quarter_over_quarter, readDecimal),
+    seasonally_adjusted: readBool(data.seasonally_adjusted),
+    sector: readString(data.sector),
+    unit: readString(data.unit),
+    value: readDecimal(data.value),
+    year_over_year: optional(data.year_over_year, readDecimal),
+  };
+}
 export function decodeEarningsCalendar(
   value: unknown,
   meta: ResponseMeta = {},
@@ -2006,6 +2025,42 @@ export function decodeEffectiveRatePoint(
     value: readDecimal(data.value),
   };
 }
+export function decodeEmployment(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.Employment {
+  const data = readObject(value);
+  return withMeta(
+    {
+      calculated: optional(data.calculated, (value: unknown) =>
+        readArray(value).map((item) => readString(item)),
+      ),
+      country: readString(data.country),
+      employed_persons: optional(data.employed_persons, readDecimal),
+      employment_change: optional(data.employment_change, readDecimal),
+      employment_rate: optional(data.employment_rate, readDecimal),
+      employment_rate_age_band: optional(
+        data.employment_rate_age_band,
+        readString,
+      ),
+      employment_year_over_year: optional(
+        data.employment_year_over_year,
+        readDecimal,
+      ),
+      full_time_employment: optional(data.full_time_employment, readDecimal),
+      nonfarm_payrolls: optional(data.nonfarm_payrolls, decodePayrolls),
+      part_time_employment: optional(data.part_time_employment, readDecimal),
+      payrolls_survey: optional(data.payrolls_survey, readString),
+      period: readString(data.period),
+      released_on: optional(data.released_on, readString),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      source: optional(data.source, decodeSeriesSource),
+      survey: optional(data.survey, readString),
+      unemployed_persons: optional(data.unemployed_persons, readDecimal),
+    },
+    meta,
+  );
+}
 export function decodeEmploymentDefinition(
   value: unknown,
 ): models.EmploymentDefinition {
@@ -2016,6 +2071,53 @@ export function decodeEmploymentDefinition(
     seasonal_adjustment: readString(data.seasonal_adjustment),
     survey_basis: readString(data.survey_basis),
     time_basis: readString(data.time_basis),
+  };
+}
+export function decodeEmploymentHistory(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.EmploymentHistory {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      employment_rate_age_band: optional(
+        data.employment_rate_age_band,
+        readString,
+      ),
+      next_cursor: optional(data.next_cursor, readCursor),
+      observations: ((value: unknown) =>
+        readArray(value).map((item) => decodeEmploymentObservation(item)))(
+        data.observations,
+      ),
+      payrolls_survey: optional(data.payrolls_survey, readString),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      source: optional(data.source, decodeSeriesSource),
+      survey: optional(data.survey, readString),
+    },
+    meta,
+  );
+}
+export function decodeEmploymentObservation(
+  value: unknown,
+): models.EmploymentObservation {
+  const data = readObject(value);
+  return {
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    employed_persons: optional(data.employed_persons, readDecimal),
+    employment_change: optional(data.employment_change, readDecimal),
+    employment_rate: optional(data.employment_rate, readDecimal),
+    employment_year_over_year: optional(
+      data.employment_year_over_year,
+      readDecimal,
+    ),
+    full_time_employment: optional(data.full_time_employment, readDecimal),
+    nonfarm_payrolls: optional(data.nonfarm_payrolls, decodePayrolls),
+    part_time_employment: optional(data.part_time_employment, readDecimal),
+    period: readString(data.period),
+    unemployed_persons: optional(data.unemployed_persons, readDecimal),
   };
 }
 export function decodeEmploymentSeries(
@@ -4565,6 +4667,156 @@ export function decodeJapaneseEra(value: unknown): models.JapaneseEra {
     year: readInt(data.year),
   };
 }
+export function decodeJobVacancies(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.JobVacancies {
+  const data = readObject(value);
+  return withMeta(
+    {
+      calculated: optional(data.calculated, (value: unknown) =>
+        readArray(value).map((item) => readString(item)),
+      ),
+      country: readString(data.country),
+      month_over_month: optional(data.month_over_month, readDecimal),
+      new_openings: optional(data.new_openings, readDecimal),
+      new_openings_not_seasonally_adjusted: optional(
+        data.new_openings_not_seasonally_adjusted,
+        readDecimal,
+      ),
+      openings: optional(data.openings, readDecimal),
+      openings_not_seasonally_adjusted: optional(
+        data.openings_not_seasonally_adjusted,
+        readDecimal,
+      ),
+      openings_per_applicant: optional(
+        data.openings_per_applicant,
+        readDecimal,
+      ),
+      openings_per_applicant_not_seasonally_adjusted: optional(
+        data.openings_per_applicant_not_seasonally_adjusted,
+        readDecimal,
+      ),
+      openings_rate: optional(data.openings_rate, readDecimal),
+      openings_rate_not_seasonally_adjusted: optional(
+        data.openings_rate_not_seasonally_adjusted,
+        readDecimal,
+      ),
+      period: readString(data.period),
+      quarter_over_quarter: optional(data.quarter_over_quarter, readDecimal),
+      released_on: optional(data.released_on, readString),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      sector: readString(data.sector),
+      source: optional(data.source, decodeSeriesSource),
+      year_over_year: optional(data.year_over_year, readDecimal),
+    },
+    meta,
+  );
+}
+export function decodeJobVacanciesHistory(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.JobVacanciesHistory {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      next_cursor: optional(data.next_cursor, readCursor),
+      observations: ((value: unknown) =>
+        readArray(value).map((item) => decodeJobVacanciesObservation(item)))(
+        data.observations,
+      ),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      sector: readString(data.sector),
+      source: optional(data.source, decodeSeriesSource),
+    },
+    meta,
+  );
+}
+export function decodeJobVacanciesObservation(
+  value: unknown,
+): models.JobVacanciesObservation {
+  const data = readObject(value);
+  return {
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    month_over_month: optional(data.month_over_month, readDecimal),
+    new_openings: optional(data.new_openings, readDecimal),
+    new_openings_not_seasonally_adjusted: optional(
+      data.new_openings_not_seasonally_adjusted,
+      readDecimal,
+    ),
+    openings: optional(data.openings, readDecimal),
+    openings_not_seasonally_adjusted: optional(
+      data.openings_not_seasonally_adjusted,
+      readDecimal,
+    ),
+    openings_per_applicant: optional(data.openings_per_applicant, readDecimal),
+    openings_per_applicant_not_seasonally_adjusted: optional(
+      data.openings_per_applicant_not_seasonally_adjusted,
+      readDecimal,
+    ),
+    openings_rate: optional(data.openings_rate, readDecimal),
+    openings_rate_not_seasonally_adjusted: optional(
+      data.openings_rate_not_seasonally_adjusted,
+      readDecimal,
+    ),
+    period: readString(data.period),
+    quarter_over_quarter: optional(data.quarter_over_quarter, readDecimal),
+    year_over_year: optional(data.year_over_year, readDecimal),
+  };
+}
+export function decodeLabourCosts(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.LabourCosts {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      labour_cost_index: optional(data.labour_cost_index, decodeLabourIndex),
+      labour_productivity: optional(
+        data.labour_productivity,
+        decodeLabourIndex,
+      ),
+      period: readString(data.period),
+      released_on: optional(data.released_on, readString),
+      source: optional(data.source, decodeSeriesSource),
+      unit_labour_costs: optional(data.unit_labour_costs, decodeLabourIndex),
+    },
+    meta,
+  );
+}
+export function decodeLabourCostsHistory(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.LabourCostsHistory {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      next_cursor: optional(data.next_cursor, readCursor),
+      observations: ((value: unknown) =>
+        readArray(value).map((item) => decodeLabourCostsObservation(item)))(
+        data.observations,
+      ),
+      source: optional(data.source, decodeSeriesSource),
+    },
+    meta,
+  );
+}
+export function decodeLabourCostsObservation(
+  value: unknown,
+): models.LabourCostsObservation {
+  const data = readObject(value);
+  return {
+    labour_cost_index: optional(data.labour_cost_index, decodeLabourIndex),
+    labour_productivity: optional(data.labour_productivity, decodeLabourIndex),
+    period: readString(data.period),
+    unit_labour_costs: optional(data.unit_labour_costs, decodeLabourIndex),
+  };
+}
 export function decodeLabourForceParticipation(
   value: unknown,
   meta: ResponseMeta = {},
@@ -4580,6 +4832,22 @@ export function decodeLabourForceParticipation(
     },
     meta,
   );
+}
+export function decodeLabourIndex(value: unknown): models.LabourIndex {
+  const data = readObject(value);
+  return {
+    annualized_change: optional(data.annualized_change, readDecimal),
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    index_base: readString(data.index_base),
+    month_over_month: optional(data.month_over_month, readDecimal),
+    quarter_over_quarter: optional(data.quarter_over_quarter, readDecimal),
+    seasonally_adjusted: readBool(data.seasonally_adjusted),
+    sector: readString(data.sector),
+    value: readDecimal(data.value),
+    year_over_year: optional(data.year_over_year, readDecimal),
+  };
 }
 export function decodeLendingBorrower(value: unknown): models.LendingBorrower {
   const data = readObject(value);
@@ -5044,6 +5312,16 @@ export function decodePalmoilSeriesDiscovery(
     },
     meta,
   );
+}
+export function decodePayrolls(value: unknown): models.Payrolls {
+  const data = readObject(value);
+  return {
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    change: optional(data.change, readDecimal),
+    value: readDecimal(data.value),
+  };
 }
 export function decodePersianDate(value: unknown): models.PersianDate {
   const data = readObject(value);
@@ -7765,6 +8043,51 @@ export function decodeVenueMatch(value: unknown): models.VenueMatch {
     note: optional(data.note, readString),
   };
 }
+export function decodeWages(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.Wages {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      earnings: ((value: unknown) =>
+        readArray(value).map((item) => decodeEarnings(item)))(data.earnings),
+      period: readString(data.period),
+      released_on: optional(data.released_on, readString),
+      source: optional(data.source, decodeSeriesSource),
+    },
+    meta,
+  );
+}
+export function decodeWagesHistory(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.WagesHistory {
+  const data = readObject(value);
+  return withMeta(
+    {
+      country: readString(data.country),
+      next_cursor: optional(data.next_cursor, readCursor),
+      observations: ((value: unknown) =>
+        readArray(value).map((item) => decodeWagesObservation(item)))(
+        data.observations,
+      ),
+      source: optional(data.source, decodeSeriesSource),
+    },
+    meta,
+  );
+}
+export function decodeWagesObservation(
+  value: unknown,
+): models.WagesObservation {
+  const data = readObject(value);
+  return {
+    earnings: ((value: unknown) =>
+      readArray(value).map((item) => decodeEarnings(item)))(data.earnings),
+    period: readString(data.period),
+  };
+}
 export function decodeWebhookConfigurationHistory(
   value: unknown,
 ): models.WebhookConfigurationHistory {
@@ -8001,6 +8324,63 @@ export function decodeYieldSpreads(value: unknown): models.YieldSpreads {
     n_3m10s_bp: optional(data["3m10s_bp"], readDecimal),
     n_5s30s_bp: optional(data["5s30s_bp"], readDecimal),
     inverted: optional(data.inverted, readBool),
+  };
+}
+export function decodeYouthUnemployment(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.YouthUnemployment {
+  const data = readObject(value);
+  return withMeta(
+    {
+      age_band: readString(data.age_band),
+      calculated: optional(data.calculated, (value: unknown) =>
+        readArray(value).map((item) => readString(item)),
+      ),
+      change_on_period: optional(data.change_on_period, readDecimal),
+      change_on_year: optional(data.change_on_year, readDecimal),
+      country: readString(data.country),
+      period: readString(data.period),
+      released_on: optional(data.released_on, readString),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      source: optional(data.source, decodeSeriesSource),
+      value: readDecimal(data.value),
+    },
+    meta,
+  );
+}
+export function decodeYouthUnemploymentHistory(
+  value: unknown,
+  meta: ResponseMeta = {},
+): models.YouthUnemploymentHistory {
+  const data = readObject(value);
+  return withMeta(
+    {
+      age_band: readString(data.age_band),
+      country: readString(data.country),
+      next_cursor: optional(data.next_cursor, readCursor),
+      observations: ((value: unknown) =>
+        readArray(value).map((item) =>
+          decodeYouthUnemploymentObservation(item),
+        ))(data.observations),
+      seasonally_adjusted: readBool(data.seasonally_adjusted),
+      source: optional(data.source, decodeSeriesSource),
+    },
+    meta,
+  );
+}
+export function decodeYouthUnemploymentObservation(
+  value: unknown,
+): models.YouthUnemploymentObservation {
+  const data = readObject(value);
+  return {
+    calculated: optional(data.calculated, (value: unknown) =>
+      readArray(value).map((item) => readString(item)),
+    ),
+    change_on_period: optional(data.change_on_period, readDecimal),
+    change_on_year: optional(data.change_on_year, readDecimal),
+    period: readString(data.period),
+    value: readDecimal(data.value),
   };
 }
 export function decodeFundPrice(

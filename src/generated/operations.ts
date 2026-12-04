@@ -1,5 +1,5 @@
-// Generated from spec/live/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
-// Generated from spec/next/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
+// Generated from spec/live/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
+// Generated from spec/next/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
 import type { Decimal, JsonValue } from "../decode.js";
 import { iterate, unknownPage } from "../pagination.js";
 import {
@@ -66,7 +66,7 @@ import type {
   YieldCurveType,
 } from "./models.js";
 export const LIVE_SPEC_SHA =
-  "c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7";
+  "d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf";
 export interface AgentSignupBlockOptions extends RequestOptions {
   token: string;
 }
@@ -1468,6 +1468,12 @@ export interface EconomicsEffectiveExchangeRateHistoryOptions
   start?: string;
   type?: EffectiveRateType;
 }
+export interface EconomicsEmploymentHistoryOptions extends RequestOptions {
+  cursor?: string;
+  end?: string;
+  limit?: number;
+  start?: string;
+}
 export interface EconomicsGetEquityRiskPremiumOptions extends RequestOptions {
   date?: string;
 }
@@ -1620,6 +1626,18 @@ export interface EconomicsInflationHistoryOptions extends RequestOptions {
   start?: string;
   version?: string;
 }
+export interface EconomicsJobVacanciesHistoryOptions extends RequestOptions {
+  cursor?: string;
+  end?: string;
+  limit?: number;
+  start?: string;
+}
+export interface EconomicsLabourCostsHistoryOptions extends RequestOptions {
+  cursor?: string;
+  end?: string;
+  limit?: number;
+  start?: string;
+}
 export interface EconomicsLabourForceParticipationOptions
   extends RequestOptions {
   period?: string;
@@ -1754,6 +1772,12 @@ export interface EconomicsUnemploymentHistoryOptions extends RequestOptions {
   start?: string;
   version?: string;
 }
+export interface EconomicsWagesHistoryOptions extends RequestOptions {
+  cursor?: string;
+  end?: string;
+  limit?: number;
+  start?: string;
+}
 export interface EconomicsYieldCurveOptions extends RequestOptions {
   curve_type?: YieldCurveType;
   date?: string;
@@ -1768,6 +1792,13 @@ export interface EconomicsYieldCurveHistoryOptions extends RequestOptions {
   end?: string;
   limit?: number;
   maturity?: Array<string>;
+  start?: string;
+}
+export interface EconomicsYouthUnemploymentHistoryOptions
+  extends RequestOptions {
+  cursor?: string;
+  end?: string;
+  limit?: number;
   start?: string;
 }
 export interface EconomicsListReleasesOptions extends RequestOptions {
@@ -2701,6 +2732,88 @@ export class Economics {
     return iterate(
       async (cursor) => {
         const page = await this.effectiveExchangeRateHistory(country, {
+          ...options,
+          cursor,
+        });
+        return { items: page.observations, cursor: page.next_cursor };
+      },
+      options.cursor,
+      this.#transport.signal(options.signal),
+    );
+  }
+  /**
+   * Get Employment
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @returns Decoded response with header metadata.
+   */
+  async employment(
+    country: string,
+    options: RequestOptions = {},
+  ): Promise<models.Employment> {
+    const query = new URLSearchParams();
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/employment", { country: country }),
+      query,
+      undefined,
+      decoders.decodeEmployment,
+      options.signal,
+    );
+  }
+  /**
+   * Get Employment History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Decoded response with header metadata.
+   */
+  async employmentHistory(
+    country: string,
+    options: EconomicsEmploymentHistoryOptions = {},
+  ): Promise<models.EmploymentHistory> {
+    const query = new URLSearchParams();
+    addQuery(query, "cursor", options.cursor, "single", false, false);
+    addQuery(query, "end", options.end, "single", false, false);
+    addQuery(query, "limit", options.limit, "single", false, false);
+    addQuery(query, "start", options.start, "single", false, false);
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/employment/observations", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeEmploymentHistory,
+      options.signal,
+    );
+  }
+  /**
+   * Get Employment History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Items yielded lazily across pages.
+   */
+  employmentHistoryIter(
+    country: string,
+    options: EconomicsEmploymentHistoryOptions = {},
+  ): AsyncIterableIterator<models.EmploymentObservation> {
+    return iterate(
+      async (cursor) => {
+        const page = await this.employmentHistory(country, {
           ...options,
           cursor,
         });
@@ -3941,6 +4054,170 @@ export class Economics {
     );
   }
   /**
+   * Get Job Vacancies
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @returns Decoded response with header metadata.
+   */
+  async jobVacancies(
+    country: string,
+    options: RequestOptions = {},
+  ): Promise<models.JobVacancies> {
+    const query = new URLSearchParams();
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/job-vacancies", { country: country }),
+      query,
+      undefined,
+      decoders.decodeJobVacancies,
+      options.signal,
+    );
+  }
+  /**
+   * Get Job Vacancies History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Decoded response with header metadata.
+   */
+  async jobVacanciesHistory(
+    country: string,
+    options: EconomicsJobVacanciesHistoryOptions = {},
+  ): Promise<models.JobVacanciesHistory> {
+    const query = new URLSearchParams();
+    addQuery(query, "cursor", options.cursor, "single", false, false);
+    addQuery(query, "end", options.end, "single", false, false);
+    addQuery(query, "limit", options.limit, "single", false, false);
+    addQuery(query, "start", options.start, "single", false, false);
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/job-vacancies/observations", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeJobVacanciesHistory,
+      options.signal,
+    );
+  }
+  /**
+   * Get Job Vacancies History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Items yielded lazily across pages.
+   */
+  jobVacanciesHistoryIter(
+    country: string,
+    options: EconomicsJobVacanciesHistoryOptions = {},
+  ): AsyncIterableIterator<models.JobVacanciesObservation> {
+    return iterate(
+      async (cursor) => {
+        const page = await this.jobVacanciesHistory(country, {
+          ...options,
+          cursor,
+        });
+        return { items: page.observations, cursor: page.next_cursor };
+      },
+      options.cursor,
+      this.#transport.signal(options.signal),
+    );
+  }
+  /**
+   * Get Labour Costs
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @returns Decoded response with header metadata.
+   */
+  async labourCosts(
+    country: string,
+    options: RequestOptions = {},
+  ): Promise<models.LabourCosts> {
+    const query = new URLSearchParams();
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/labour-costs", { country: country }),
+      query,
+      undefined,
+      decoders.decodeLabourCosts,
+      options.signal,
+    );
+  }
+  /**
+   * Get Labour Costs History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Decoded response with header metadata.
+   */
+  async labourCostsHistory(
+    country: string,
+    options: EconomicsLabourCostsHistoryOptions = {},
+  ): Promise<models.LabourCostsHistory> {
+    const query = new URLSearchParams();
+    addQuery(query, "cursor", options.cursor, "single", false, false);
+    addQuery(query, "end", options.end, "single", false, false);
+    addQuery(query, "limit", options.limit, "single", false, false);
+    addQuery(query, "start", options.start, "single", false, false);
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/labour-costs/observations", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeLabourCostsHistory,
+      options.signal,
+    );
+  }
+  /**
+   * Get Labour Costs History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Items yielded lazily across pages.
+   */
+  labourCostsHistoryIter(
+    country: string,
+    options: EconomicsLabourCostsHistoryOptions = {},
+  ): AsyncIterableIterator<models.LabourCostsObservation> {
+    return iterate(
+      async (cursor) => {
+        const page = await this.labourCostsHistory(country, {
+          ...options,
+          cursor,
+        });
+        return { items: page.observations, cursor: page.next_cursor };
+      },
+      options.cursor,
+      this.#transport.signal(options.signal),
+    );
+  }
+  /**
    * Get Labour Force Participation
    * Latest labour-force participation rate for a country, or one period with `period`.
    * Stability: stable.
@@ -5135,6 +5412,85 @@ export class Economics {
     );
   }
   /**
+   * Get Wages
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @returns Decoded response with header metadata.
+   */
+  async wages(
+    country: string,
+    options: RequestOptions = {},
+  ): Promise<models.Wages> {
+    const query = new URLSearchParams();
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/wages", { country: country }),
+      query,
+      undefined,
+      decoders.decodeWages,
+      options.signal,
+    );
+  }
+  /**
+   * Get Wages History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Decoded response with header metadata.
+   */
+  async wagesHistory(
+    country: string,
+    options: EconomicsWagesHistoryOptions = {},
+  ): Promise<models.WagesHistory> {
+    const query = new URLSearchParams();
+    addQuery(query, "cursor", options.cursor, "single", false, false);
+    addQuery(query, "end", options.end, "single", false, false);
+    addQuery(query, "limit", options.limit, "single", false, false);
+    addQuery(query, "start", options.start, "single", false, false);
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/wages/observations", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeWagesHistory,
+      options.signal,
+    );
+  }
+  /**
+   * Get Wages History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Items yielded lazily across pages.
+   */
+  wagesHistoryIter(
+    country: string,
+    options: EconomicsWagesHistoryOptions = {},
+  ): AsyncIterableIterator<models.WagesObservation> {
+    return iterate(
+      async (cursor) => {
+        const page = await this.wagesHistory(country, { ...options, cursor });
+        return { items: page.observations, cursor: page.next_cursor };
+      },
+      options.cursor,
+      this.#transport.signal(options.signal),
+    );
+  }
+  /**
    * Get Yield Curve
    * Government bond yield curve for one source date, in percent. `curve_type` shows how the country's source defines the curve. Omit `date` for the latest curve. Switzerland (CHE) is the Swiss National Bank's spot rates, added monthly, so its latest date can be a month old.
    * Stability: stable.
@@ -5229,6 +5585,90 @@ export class Economics {
     return iterate(
       async (cursor) => {
         const page = await this.yieldCurveHistory(country, {
+          ...options,
+          cursor,
+        });
+        return { items: page.observations, cursor: page.next_cursor };
+      },
+      options.cursor,
+      this.#transport.signal(options.signal),
+    );
+  }
+  /**
+   * Get Youth Unemployment
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @returns Decoded response with header metadata.
+   */
+  async youthUnemployment(
+    country: string,
+    options: RequestOptions = {},
+  ): Promise<models.YouthUnemployment> {
+    const query = new URLSearchParams();
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/youth-unemployment", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeYouthUnemployment,
+      options.signal,
+    );
+  }
+  /**
+   * Get Youth Unemployment History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Decoded response with header metadata.
+   */
+  async youthUnemploymentHistory(
+    country: string,
+    options: EconomicsYouthUnemploymentHistoryOptions = {},
+  ): Promise<models.YouthUnemploymentHistory> {
+    const query = new URLSearchParams();
+    addQuery(query, "cursor", options.cursor, "single", false, false);
+    addQuery(query, "end", options.end, "single", false, false);
+    addQuery(query, "limit", options.limit, "single", false, false);
+    addQuery(query, "start", options.start, "single", false, false);
+    return this.#transport.request(
+      "GET",
+      encodePath("/v1/economics/{country}/youth-unemployment/observations", {
+        country: country,
+      }),
+      query,
+      undefined,
+      decoders.decodeYouthUnemploymentHistory,
+      options.signal,
+    );
+  }
+  /**
+   * Get Youth Unemployment History
+   * Stability: stable.
+   * @param country ISO 3166 alpha-3 country code, for example DEU.
+   * @param options Query parameters, request fields and cancellation signal.
+   * @param options.signal Cancels the call and further retries.
+   * @param options.cursor Wire parameter.
+   * @param options.end Wire parameter.
+   * @param options.limit Wire parameter.
+   * @param options.start Wire parameter.
+   * @returns Items yielded lazily across pages.
+   */
+  youthUnemploymentHistoryIter(
+    country: string,
+    options: EconomicsYouthUnemploymentHistoryOptions = {},
+  ): AsyncIterableIterator<models.YouthUnemploymentObservation> {
+    return iterate(
+      async (cursor) => {
+        const page = await this.youthUnemploymentHistory(country, {
           ...options,
           cursor,
         });

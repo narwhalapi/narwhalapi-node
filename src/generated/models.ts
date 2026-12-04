@@ -1,5 +1,5 @@
-// Generated from spec/live/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
-// Generated from spec/next/openapi.json sha256 c4d7d3d7297110974163c50d367c47faf2bfbf4e916fb882ca774e1dfb581df7. Do not edit.
+// Generated from spec/live/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
+// Generated from spec/next/openapi.json sha256 d3642d4a0512573ce45acce5bc3c7aff784731b7adcb8f6bac79cc45c8747baf. Do not edit.
 import type { Decimal, JsonValue } from "../decode.js";
 import type { ResponseMeta } from "../meta.js";
 export type AgentSignupState =
@@ -206,6 +206,21 @@ export type DeliveryFamily =
   | "yield_curve"
   | (string & {});
 export type DividendsCalendarEntryType = "regular" | "special" | (string & {});
+export type EarningsEmployees =
+  | "all"
+  | "hourly_paid"
+  | "production_and_nonsupervisory"
+  | (string & {});
+export type EarningsPeriodBasis =
+  | "hourly"
+  | "monthly"
+  | "weekly"
+  | (string & {});
+export type EarningsSector =
+  | "manufacturing"
+  | "private"
+  | "total_economy"
+  | (string & {});
 export type EarningsSeriesDefinitionAggregation =
   | "chain_linked_laspeyres_fixed_industry_weights"
   | "direct_mean"
@@ -320,6 +335,10 @@ export type EconomicsListSeriesFamily =
 export type EffectiveRateBasket = "broad" | "narrow" | (string & {});
 export type EffectiveRateFrequency = "daily" | "monthly" | (string & {});
 export type EffectiveRateType = "nominal" | "real" | (string & {});
+export type EmploymentCalculatedItem =
+  | "employment_change"
+  | "employment_year_over_year"
+  | (string & {});
 export type EmploymentDefinitionEmploymentBasis =
   | "employed_persons"
   | "payroll_jobs"
@@ -1159,6 +1178,10 @@ export type YieldCurveType =
   | "spot_svensson_all_issuers"
   | "treasury_bill"
   | "zero_coupon"
+  | (string & {});
+export type YouthUnemploymentCalculatedItem =
+  | "change_on_period"
+  | "change_on_year"
   | (string & {});
 export interface AgencyRating {
   /** The outlook the release gives (Stable, Positive, Negative, Developing); null when it gives none. */
@@ -2424,6 +2447,30 @@ export interface DividendsCalendarEntry {
   /** `regular` or `special`, given only when the company's 8-K says so. Left out when it does not say. */
   type?: DividendsCalendarEntryType;
 }
+export interface Earnings {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<CoreInflationCalculatedItem>;
+  /** Where unit is currency. */
+  currency?: string;
+  /** Which employees are counted. hourly_paid: only employees paid by the hour. */
+  employees: EarningsEmployees;
+  /** Where unit is index, for example 2021=100. */
+  index_base?: string;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the period before was never published. Sent for a monthly series, left out for a quarterly one. */
+  month_over_month?: Decimal;
+  /** The pay period the earnings are for. */
+  period_basis: EarningsPeriodBasis;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the period before was never published. Sent for a quarterly series, left out for a monthly one. */
+  quarter_over_quarter?: Decimal;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  sector: EarningsSector;
+  unit: RetailSeriesUnit;
+  /** Average gross earnings, or their index. */
+  value: Decimal;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the same period a year before was never published. */
+  year_over_year?: Decimal;
+}
 export interface EarningsCalendar {
   /** Days of the window we could not load right now. `entries` holds every other day; a day listed here is unknown, not empty. Left out when every day was loaded. A REST answer then carries a `Retry-After` header: ask again after that many seconds for the listed days. */
   days_not_loaded?: Array<string>;
@@ -2683,12 +2730,86 @@ export interface EffectiveRatePoint {
   period: string;
   value: Decimal;
 }
+export interface Employment {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<EmploymentCalculatedItem>;
+  country: string;
+  /** Thousands of persons. */
+  employed_persons?: Decimal;
+  /** Change in `employed_persons` from the period before, thousands of persons, calculated by Narwhal. Null where the period before was never published. Left out where there is no employed_persons. */
+  employment_change?: Decimal;
+  /** Employed persons as a percent of the population of `employment_rate_age_band`. */
+  employment_rate?: Decimal;
+  /** Ages the employment rate covers, for example 16+ or 20-64. */
+  employment_rate_age_band?: string;
+  /** Percent change, one decimal, calculated by Narwhal. Of `employed_persons`. Null where the same period a year before was never published. Left out where there is no employed_persons. */
+  employment_year_over_year?: Decimal;
+  /** Thousands of persons. */
+  full_time_employment?: Decimal;
+  /** The payroll count of the establishment survey. A different measure from employed_persons: it counts jobs, not people, and leaves out farm work. */
+  nonfarm_payrolls?: Payrolls;
+  /** Thousands of persons. */
+  part_time_employment?: Decimal;
+  /** The survey nonfarm_payrolls comes from. Left out where there is none. */
+  payrolls_survey?: string;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  released_on?: string;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  /** The survey the figures on persons come from. nonfarm_payrolls is not from it. */
+  survey?: string;
+  /** Thousands of persons. */
+  unemployed_persons?: Decimal;
+  readonly meta: ResponseMeta;
+}
 export interface EmploymentDefinition {
   employment_basis: EmploymentDefinitionEmploymentBasis;
   population_scope: string;
   seasonal_adjustment: BusinessConfidenceHistorySeasonalAdjustment;
   survey_basis: EmploymentDefinitionSurveyBasis;
   time_basis: EmploymentDefinitionTimeBasis;
+}
+export interface EmploymentHistory {
+  country: string;
+  /** Ages the employment rate covers, for example 16+ or 20-64. */
+  employment_rate_age_band?: string;
+  /** Pass as cursor to read the next page. Always sent; null on the last page. */
+  next_cursor?: string;
+  observations: Array<EmploymentObservation>;
+  /** The survey nonfarm_payrolls comes from. Left out where there is none. */
+  payrolls_survey?: string;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  /** The survey the figures on persons come from. nonfarm_payrolls is not from it. */
+  survey?: string;
+  readonly meta: ResponseMeta;
+}
+export interface EmploymentObservation {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<EmploymentCalculatedItem>;
+  /** Thousands of persons. */
+  employed_persons?: Decimal;
+  /** Change in `employed_persons` from the period before, thousands of persons, calculated by Narwhal. Null where the period before was never published. Left out where there is no employed_persons. */
+  employment_change?: Decimal;
+  /** Employed persons as a percent of the population of `employment_rate_age_band`. */
+  employment_rate?: Decimal;
+  /** Percent change, one decimal, calculated by Narwhal. Of `employed_persons`. Null where the same period a year before was never published. Left out where there is no employed_persons. */
+  employment_year_over_year?: Decimal;
+  /** Thousands of persons. */
+  full_time_employment?: Decimal;
+  /** The payroll count of the establishment survey. A different measure from employed_persons: it counts jobs, not people, and leaves out farm work. */
+  nonfarm_payrolls?: Payrolls;
+  /** Thousands of persons. */
+  part_time_employment?: Decimal;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  /** Thousands of persons. */
+  unemployed_persons?: Decimal;
 }
 export interface EmploymentSeries {
   readonly kind: "EmploymentSeries";
@@ -4662,6 +4783,118 @@ export interface JapaneseEra {
   key: string;
   year: number;
 }
+export interface JobVacancies {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<CoreInflationCalculatedItem>;
+  country: string;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the period before was never published. Left out where there are no openings or the series is quarterly. */
+  month_over_month?: Decimal;
+  /** Open jobs newly registered in the period, in thousands. */
+  new_openings?: Decimal;
+  /** New open jobs in thousands without seasonal adjustment, where published beside the adjusted figure. */
+  new_openings_not_seasonally_adjusted?: Decimal;
+  /** Open jobs, in thousands. */
+  openings?: Decimal;
+  /** Open jobs in thousands without seasonal adjustment, where published beside the adjusted figure. */
+  openings_not_seasonally_adjusted?: Decimal;
+  /** Open jobs for each job applicant: a ratio, not a percent. */
+  openings_per_applicant?: Decimal;
+  /** The ratio without seasonal adjustment, where published beside the adjusted one. */
+  openings_per_applicant_not_seasonally_adjusted?: Decimal;
+  /** Open jobs as a percent of filled and open jobs. */
+  openings_rate?: Decimal;
+  /** The rate without seasonal adjustment, where published beside the adjusted one. */
+  openings_rate_not_seasonally_adjusted?: Decimal;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the period before was never published. Left out where there are no openings or the series is monthly. */
+  quarter_over_quarter?: Decimal;
+  released_on?: string;
+  /** Whether `openings` and `openings_rate` are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** What the figures cover. Countries differ. */
+  sector: string;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the same period a year before was never published. Left out where there are no openings. */
+  year_over_year?: Decimal;
+  readonly meta: ResponseMeta;
+}
+export interface JobVacanciesHistory {
+  country: string;
+  /** Pass as cursor to read the next page. Always sent; null on the last page. */
+  next_cursor?: string;
+  observations: Array<JobVacanciesObservation>;
+  /** Whether `openings` and `openings_rate` are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** What the figures cover. Countries differ. */
+  sector: string;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  readonly meta: ResponseMeta;
+}
+export interface JobVacanciesObservation {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<CoreInflationCalculatedItem>;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the period before was never published. Left out where there are no openings or the series is quarterly. */
+  month_over_month?: Decimal;
+  /** Open jobs newly registered in the period, in thousands. */
+  new_openings?: Decimal;
+  /** New open jobs in thousands without seasonal adjustment, where published beside the adjusted figure. */
+  new_openings_not_seasonally_adjusted?: Decimal;
+  /** Open jobs, in thousands. */
+  openings?: Decimal;
+  /** Open jobs in thousands without seasonal adjustment, where published beside the adjusted figure. */
+  openings_not_seasonally_adjusted?: Decimal;
+  /** Open jobs for each job applicant: a ratio, not a percent. */
+  openings_per_applicant?: Decimal;
+  /** The ratio without seasonal adjustment, where published beside the adjusted one. */
+  openings_per_applicant_not_seasonally_adjusted?: Decimal;
+  /** Open jobs as a percent of filled and open jobs. */
+  openings_rate?: Decimal;
+  /** The rate without seasonal adjustment, where published beside the adjusted one. */
+  openings_rate_not_seasonally_adjusted?: Decimal;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the period before was never published. Left out where there are no openings or the series is monthly. */
+  quarter_over_quarter?: Decimal;
+  /** Percent change, one decimal, calculated by Narwhal. Of `openings`. Null where the same period a year before was never published. Left out where there are no openings. */
+  year_over_year?: Decimal;
+}
+export interface LabourCosts {
+  country: string;
+  /** An index of the cost of labour per hour worked, where a country publishes one. */
+  labour_cost_index?: LabourIndex;
+  /** Output per unit of labour input (the United States: per hour worked). */
+  labour_productivity?: LabourIndex;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  released_on?: string;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  /** Labour compensation per unit of output. */
+  unit_labour_costs?: LabourIndex;
+  readonly meta: ResponseMeta;
+}
+export interface LabourCostsHistory {
+  country: string;
+  /** Pass as cursor to read the next page. Always sent; null on the last page. */
+  next_cursor?: string;
+  observations: Array<LabourCostsObservation>;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  readonly meta: ResponseMeta;
+}
+export interface LabourCostsObservation {
+  /** An index of the cost of labour per hour worked, where a country publishes one. */
+  labour_cost_index?: LabourIndex;
+  /** Output per unit of labour input (the United States: per hour worked). */
+  labour_productivity?: LabourIndex;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  /** Labour compensation per unit of output. */
+  unit_labour_costs?: LabourIndex;
+}
 export interface LabourForceParticipation {
   country: string;
   period: string;
@@ -4671,6 +4904,26 @@ export interface LabourForceParticipation {
   /** Present only when a distributor, not the original publisher, supplies the data. */
   source?: SeriesSource;
   readonly meta: ResponseMeta;
+}
+export interface LabourIndex {
+  /** Percent change from the period before at an annual rate, as the publisher prints it (the headline figure of the United States). Left out where it prints none. */
+  annualized_change?: Decimal;
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<CoreInflationCalculatedItem>;
+  /** Base period and base value, for example 2017=100. */
+  index_base: string;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the period before was never published. Left out for a quarterly series. */
+  month_over_month?: Decimal;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the period before was never published. Not annualized. Left out for a monthly series. */
+  quarter_over_quarter?: Decimal;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** What the index covers. Countries differ. */
+  sector: string;
+  /** The index. */
+  value: Decimal;
+  /** Percent change, one decimal, calculated by Narwhal. Null where the same period a year before was never published. */
+  year_over_year?: Decimal;
 }
 export interface LendingBorrower {
   lei?: string;
@@ -4991,6 +5244,14 @@ export interface PalmoilSeriesDiscovery {
   next_cursor?: string;
   series: Array<PalmoilSeries>;
   readonly meta: ResponseMeta;
+}
+export interface Payrolls {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<string>;
+  /** Change from the period before, thousands of jobs, calculated by Narwhal. Null where the period before was never published. */
+  change?: Decimal;
+  /** Jobs, in thousands. */
+  value: Decimal;
 }
 export interface PersianDate {
   day: number;
@@ -7140,6 +7401,32 @@ export interface VenueMatch {
   differences: Array<VenueDifference>;
   note?: string;
 }
+export interface Wages {
+  country: string;
+  /** One entry per series the country publishes: the sectors in the order total economy, private, manufacturing, all employees before production employees. */
+  earnings: Array<Earnings>;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  released_on?: string;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  readonly meta: ResponseMeta;
+}
+export interface WagesHistory {
+  country: string;
+  /** Pass as cursor to read the next page. Always sent; null on the last page. */
+  next_cursor?: string;
+  observations: Array<WagesObservation>;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  readonly meta: ResponseMeta;
+}
+export interface WagesObservation {
+  /** One entry per series the country publishes: the sectors in the order total economy, private, manufacturing, all employees before production employees. */
+  earnings: Array<Earnings>;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+}
 export interface WebhookConfigurationHistory {
   config_version: number;
   countries: Array<string>;
@@ -7288,6 +7575,52 @@ export interface YieldSpreads {
   n_3m10s_bp?: Decimal;
   n_5s30s_bp?: Decimal;
   inverted?: boolean;
+}
+export interface YouthUnemployment {
+  /** Ages the rate covers, for example 16-24 or 15-24. Countries differ. */
+  age_band: string;
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<YouthUnemploymentCalculatedItem>;
+  /** Change in percentage points, one decimal, calculated by Narwhal. Null where the period before was never published. */
+  change_on_period?: Decimal;
+  /** Change in percentage points, one decimal, calculated by Narwhal. Null where the same period a year before was never published. */
+  change_on_year?: Decimal;
+  country: string;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  released_on?: string;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  /** Unemployment rate of the age band, percent. */
+  value: Decimal;
+  readonly meta: ResponseMeta;
+}
+export interface YouthUnemploymentHistory {
+  /** Ages the rate covers, for example 16-24 or 15-24. Countries differ. */
+  age_band: string;
+  country: string;
+  /** Pass as cursor to read the next page. Always sent; null on the last page. */
+  next_cursor?: string;
+  observations: Array<YouthUnemploymentObservation>;
+  /** Whether the figures are seasonally adjusted. */
+  seasonally_adjusted: boolean;
+  /** Present only when a distributor, not the original publisher, supplies the data. */
+  source?: SeriesSource;
+  readonly meta: ResponseMeta;
+}
+export interface YouthUnemploymentObservation {
+  /** The figures of this object that Narwhal calculated. Left out where it calculated none. */
+  calculated?: Array<YouthUnemploymentCalculatedItem>;
+  /** Change in percentage points, one decimal, calculated by Narwhal. Null where the period before was never published. */
+  change_on_period?: Decimal;
+  /** Change in percentage points, one decimal, calculated by Narwhal. Null where the same period a year before was never published. */
+  change_on_year?: Decimal;
+  /** The month YYYY-MM, or for a quarterly series the quarter YYYY-QN. */
+  period: string;
+  /** Unemployment rate of the age band, percent. */
+  value: Decimal;
 }
 export interface FundPriceUnknown {
   readonly kind: "unknown";

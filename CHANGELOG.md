@@ -1,5 +1,86 @@
 # Changelog
 
+## 0.6.0 — 2026-12-04
+
+Breaking: the crypto, filing-list and holders calls are removed because the API removed
+those data sets on 4 December 2026. Some response and webhook fields changed with them.
+
+New: 105 calls, for 202 in all.
+
+### Removed
+
+- Calls: `crypto.bars`, `crypto.price`, `crypto.prices`, `crypto.listPairs`,
+  `filings.filing`, `filings.listCompanyFilings`, `filings.listHolders`,
+  `filings.listLatestFilings`, their iterators and their types.
+- The filing webhook event and the `companies` field of webhook destinations.
+- The holiday calendar fields `holiday_generation` and `holiday_year` of webhook events.
+- The `delayed` field of stock prices and ETF prices.
+
+### Changed
+
+- The bar interval and price error code types are now `MarketBarInterval` and
+  `MarketPriceErrorCode` (they were named after crypto).
+- Now `undefined` when the source has no figure: FX bar `open`, `high` and `low`; inflation
+  `month_over_month` and `year_over_year`; GDP growth `quarter_over_quarter`; series source
+  `distributor`.
+- Unemployment history has its own response type, `UnemploymentHistory`.
+- CPI and inflation periods can be a year, a month or a quarter.
+
+### New
+
+- Agent sign-up: `agentSignup.block`, `agentSignup.create`, `agentSignup.status`,
+  `agentSignup.verify`.
+- Calendars and exchanges: `calendars.convertDates`, `calendars.findDates`,
+  `calendars.businessDays`, `calendars.exchangeClosures`, `calendars.exchangeStatus`,
+  `calendars.hijriYear`, `calendars.listExchanges`, `calendars.listRegistrations`.
+- Company earnings dates: `companyCalendars.earnings`.
+- National accounts, activity and surveys: `economics.averageWages`,
+  `economics.averageWagesHistory`, `economics.businessConfidence`,
+  `economics.businessConfidenceHistory`, `economics.consumerConfidence`,
+  `economics.consumerConfidenceHistory`, `economics.countryProfile`,
+  `economics.gdpDeflator`, `economics.gdpDeflatorHistory`,
+  `economics.governmentConsumption`, `economics.governmentConsumptionHistory`,
+  `economics.grossFixedCapitalFormation`, `economics.grossFixedCapitalFormationHistory`,
+  `economics.householdConsumption`, `economics.householdConsumptionHistory`,
+  `economics.industrialProduction`, `economics.industrialProductionHistory`,
+  `economics.populationHistory`, `economics.realGdp`, `economics.realGdpHistory`,
+  `economics.regionalGdp`, `economics.retailSales`, `economics.retailSalesHistory`.
+- Money, rates, public finance and external accounts: `economics.centralBankProjections`,
+  `economics.centralBankProjectionsHistory`, `economics.getCreditRating`,
+  `economics.currentAccount`, `economics.currentAccountHistory`,
+  `economics.effectiveExchangeRate`, `economics.effectiveExchangeRateHistory`,
+  `economics.forecasts`, `economics.foreignDirectInvestment`,
+  `economics.foreignDirectInvestmentHistory`, `economics.governmentBalance`,
+  `economics.governmentBalanceHistory`, `economics.governmentDebt`,
+  `economics.governmentDebtHistory`, `economics.moneySupply`,
+  `economics.moneySupplyHistory`, `economics.rateDecisions`, `economics.referenceRates`,
+  `economics.remittances`, `economics.remittancesHistory`, `economics.taxRates`,
+  `economics.listCreditRatings`, `economics.listSeries`, `economics.listTreasuryAuctions`,
+  `economics.listUpcomingTreasuryAuctions`.
+- Prices and inflation: `economics.coreInflation`, `economics.coreInflationHistory`,
+  `economics.cpiCategories`, `economics.cpiCategoriesHistory`,
+  `economics.harmonisedInflation`, `economics.harmonisedInflationHistory`,
+  `economics.inflationCalculator`, `economics.inflationExpectations`,
+  `economics.inflationExpectationsHistory`, `economics.producerPrices`,
+  `economics.producerPricesHistory`, `economics.propertyPrices`,
+  `economics.propertyPricesHistory`, `economics.regionalCpi`, `economics.tradePrices`,
+  `economics.tradePricesHistory`.
+- Stocks: `equities.shortInterest`, `equities.shortInterestHistory`, `equities.technicals`,
+  `equities.listSymbols`.
+- Company financials and fund holdings: `filings.screenFilters`, `filings.listCompanyFunds`,
+  `filings.listFundHoldings`, `filings.screenCompanies`, `filings.searchLineItems`.
+- Funds: `funds.splits`.
+- Foreign exchange: `fx.listCurrencies`.
+- Futures trader positions: `positions.history`, `positions.getMarket`,
+  `positions.listMarkets`.
+- Prediction market accuracy: `predictions.getAccuracy`, `predictions.listAccuracy`.
+- Sanctions screening: `sanctions.algorithms`, `sanctions.catalog`, `sanctions.entity`,
+  `sanctions.match`, `sanctions.search`.
+- Goods trade: `trade.coverage`, `trade.flows`, `trade.getHsCode`, `trade.partners`,
+  `trade.product`, `trade.products`, `trade.listHsCodes`.
+- Paged calls have an iterator as before.
+- Not offered: the API's `format=csv` answers. The clients read JSON.
+
 ## 0.5.0 — 2026-10-29
 
 Type change: FX bar prices use the SDK's `Decimal` type.

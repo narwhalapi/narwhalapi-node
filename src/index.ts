@@ -14,7 +14,8 @@ export class Narwhal extends StableOperations {
   }
 }
 export * as codes from "./codes.js";
-export type { Decimal } from "./decode.js";
+export type { Decimal, JsonValue } from "./decode.js";
+export { JsonNumber } from "./decode.js";
 export * from "./errors.js";
 export type * from "./generated/models.js";
 export type { HeaderInput, RateLimit, ResponseMeta } from "./meta.js";

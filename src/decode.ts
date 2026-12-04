@@ -145,3 +145,34 @@ export function readCursor(value: unknown): string {
   if (cursor === "") throw new TypeError("next_cursor must not be empty");
   return cursor;
 }
+
+// JSON values: Narwhal only.
+/** A JSON number as the exact text the API sent (`source`). `JsonValue` holds one for any number that is not a whole number in the safe range. */
+export { JsonNumber };
+/** Any JSON value. Whole numbers in the safe range are `number`; every other number is a `JsonNumber` with its exact text, so a string and a number never look alike. */
+export type JsonValue =
+  | null
+  | boolean
+  | string
+  | number
+  | JsonNumber
+  | JsonValue[]
+  | { [key: string]: JsonValue };
+export function readJsonValue(value: unknown): JsonValue {
+  if (value === null || typeof value === "boolean" || typeof value === "string")
+    return value;
+  if (typeof value === "number") return value;
+  if (value instanceof JsonNumber) {
+    return /^-?(?:0|[1-9][0-9]*)$/.test(value.source) &&
+      Number.isSafeInteger(Number(value.source))
+      ? Number(value.source)
+      : value;
+  }
+  if (Array.isArray(value)) return value.map(readJsonValue);
+  return Object.fromEntries(
+    Object.entries(readObject(value)).map(([key, item]) => [
+      key,
+      readJsonValue(item),
+    ]),
+  );
+}
